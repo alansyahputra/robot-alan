@@ -9,6 +9,9 @@ class PIDController:
         self.previous_error = 0.0
 
     def compute(self, measurement, dt):
+        if dt <= 0:
+            raise ValueError("dt harus lebih besar dari 0")
+
         error = self.setpoint - measurement
 
         self.integral += error * dt
@@ -20,6 +23,9 @@ class PIDController:
             + self.ki * self.integral
             + self.kd * derivative
         )
+
+        # Membatasi output PID antara -100 sampai 100
+        output = max(-100, min(100, output))
 
         self.previous_error = error
 
